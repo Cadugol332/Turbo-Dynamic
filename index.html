@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Dynamic – Teste de Reflexo F1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Logo secundária no canto inferior esquerdo -->
+<div class="corner-logo">
+  <img src="imagens/castor.png" alt="Logo">
+</div>
+
+<div id="flash-overlay"></div>
+
+<div id="winner-banner">
+  <div class="checkered-border">
+    <div class="cb b"></div><div class="cb w"></div><div class="cb b"></div>
+    <div class="cb w"></div><div class="cb b"></div><div class="cb w"></div>
+    <div class="cb b"></div><div class="cb w"></div><div class="cb b"></div>
+  </div>
+  <h2>🏆 VENCEDOR</h2>
+  <div class="winner-name" id="wb-name">—</div>
+  <div class="winner-time" id="wb-time">—</div>
+  <button onclick="closeWinner()">NOVA CORRIDA</button>
+</div>
+
+<div class="wrapper">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbadge">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+      </svg>
+      MODO 2 JOGADORES
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+      <div class="speedo"></div>
+    </div>
+
+    <div class="topbadge" style="cursor:pointer;" onclick="scrollToRanking()">
+      <span class="trophy-icon">🏆</span>
+      RANKING
+    </div>
+  </div>
+
+  <!-- LOGO -->
+  <div class="logo-area">
+    <span class="logo-turbo">TURBO</span>
+    <span class="logo-dynamic">DYNAMIC</span>
+    <div class="logo-sub">TESTE DE REFLEXO <span>F1</span></div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- PILOT 1 -->
+    <div class="pilot-card" id="card1">
+      <div class="pilot-header">
+        <span class="pilot-title">PILOTO 1</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="stripe-deco"><span></span><span></span></div>
+          <div class="f1-logo">F1</div>
+        </div>
+      </div>
+      <div class="pilot-body">
+        <div class="field-label">NOME DO PILOTO</div>
+        <input class="name-input" id="name1" type="text" placeholder="DIGITE SEU NOME" maxlength="20">
+
+        <div class="time-display">
+          <div class="time-value" id="time1">--,---</div>
+          <div class="time-unit">MS</div>
+        </div>
+
+        <div class="status-block">
+          <div class="field-label">STATUS</div>
+          <div class="status-value status-waiting" id="status1">AGUARDANDO...</div>
+        </div>
+
+        <button class="press-btn" onclick="triggerPlayer(1)">
+          <div class="key-badge">A</div>
+          <div class="press-text">
+            <strong>PRESSIONE A</strong>
+            <small>PARA PARAR O TEMPO</small>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-panel">
+
+      <!-- Instructions -->
+      <div class="instructions-box">
+        <div class="instr-header">
+          <div class="checkered">
+            <svg width="40" height="16"><rect x="0" y="0" width="8" height="8" fill="#fff"/><rect x="8" y="0" width="8" height="8" fill="#000"/><rect x="16" y="0" width="8" height="8" fill="#fff"/><rect x="24" y="0" width="8" height="8" fill="#000"/><rect x="32" y="0" width="8" height="8" fill="#fff"/><rect x="0" y="8" width="8" height="8" fill="#000"/><rect x="8" y="8" width="8" height="8" fill="#fff"/><rect x="16" y="8" width="8" height="8" fill="#000"/><rect x="24" y="8" width="8" height="8" fill="#fff"/><rect x="32" y="8" width="8" height="8" fill="#000"/></svg>
+          </div>
+          <span class="instr-title">INSTRUÇÕES</span>
+          <div class="checkered">
+            <svg width="40" height="16"><rect x="0" y="0" width="8" height="8" fill="#fff"/><rect x="8" y="0" width="8" height="8" fill="#000"/><rect x="16" y="0" width="8" height="8" fill="#fff"/><rect x="24" y="0" width="8" height="8" fill="#000"/><rect x="32" y="0" width="8" height="8" fill="#fff"/><rect x="0" y="8" width="8" height="8" fill="#000"/><rect x="8" y="8" width="8" height="8" fill="#fff"/><rect x="16" y="8" width="8" height="8" fill="#000"/><rect x="24" y="8" width="8" height="8" fill="#fff"/><rect x="32" y="8" width="8" height="8" fill="#000"/></svg>
+          </div>
+        </div>
+        <div class="instr-body">
+          <div class="instr-step"><div class="step-num">1</div><div>PRESSIONE <strong style="color:#fff;">Y</strong> PARA INICIAR</div></div>
+          <div class="instr-step"><div class="step-num">2</div><div>ESPERE A TELA FICAR VERDE</div></div>
+          <div class="instr-step"><div class="step-num">3</div><div>JOGADOR 1: PRESSIONE <strong style="color:#fff;">A</strong></div></div>
+          <div class="instr-step"><div class="step-num">4</div><div>JOGADOR 2: PRESSIONE <strong style="color:#fff;">L</strong></div></div>
+          <div class="fastest-msg">QUEM FOR MAIS RÁPIDO, VENCE!</div>
+        </div>
+      </div>
+
+      <!-- Semaphore -->
+      <div class="semaphore-box">
+        <div class="light" id="light0"></div>
+        <div class="light" id="light1"></div>
+        <div class="light" id="light2"></div>
+        <div class="light" id="light3"></div>
+        <div class="light off-dark" id="light4"></div>
+      </div>
+
+      <!-- Start Button -->
+      <div class="start-btn-area" onclick="startSequence()" id="start-btn">
+        <div class="start-key">Y</div>
+        <div class="start-text-area">
+          <div class="start-main" id="start-main-text">INICIAR</div>
+          <div class="start-sub">PRESSIONE <span>Y</span> PARA COMEÇAR</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PILOT 2 -->
+    <div class="pilot-card" id="card2">
+      <div class="pilot-header">
+        <span class="pilot-title">PILOTO 2</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="stripe-deco"><span></span><span></span></div>
+          <div class="f1-logo">F1</div>
+        </div>
+      </div>
+      <div class="pilot-body">
+        <div class="field-label">NOME DO PILOTO</div>
+        <input class="name-input" id="name2" type="text" placeholder="DIGITE SEU NOME" maxlength="20">
+
+        <div class="time-display">
+          <div class="time-value" id="time2">--,---</div>
+          <div class="time-unit">MS</div>
+        </div>
+
+        <div class="status-block">
+          <div class="field-label">STATUS</div>
+          <div class="status-value status-waiting" id="status2">AGUARDANDO...</div>
+        </div>
+
+        <button class="press-btn" onclick="triggerPlayer(2)">
+          <div class="key-badge">L</div>
+          <div class="press-text">
+            <strong>PRESSIONE L</strong>
+            <small>PARA PARAR O TEMPO</small>
+          </div>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <!-- RANKING -->
+  <div class="ranking-box" id="ranking">
+    <div class="ranking-header">
+      <div class="checkered">
+        <svg width="32" height="14"><rect x="0" y="0" width="7" height="7" fill="#fff"/><rect x="7" y="0" width="7" height="7" fill="#000"/><rect x="14" y="0" width="7" height="7" fill="#fff"/><rect x="21" y="0" width="7" height="7" fill="#000"/><rect x="0" y="7" width="7" height="7" fill="#000"/><rect x="7" y="7" width="7" height="7" fill="#fff"/><rect x="14" y="7" width="7" height="7" fill="#000"/><rect x="21" y="7" width="7" height="7" fill="#fff"/></svg>
+      </div>
+      <span class="ranking-title">GRID DE LARGADA – TOP 5</span>
+      <div class="checkered">
+        <svg width="32" height="14"><rect x="0" y="0" width="7" height="7" fill="#fff"/><rect x="7" y="0" width="7" height="7" fill="#000"/><rect x="14" y="0" width="7" height="7" fill="#fff"/><rect x="21" y="0" width="7" height="7" fill="#000"/><rect x="0" y="7" width="7" height="7" fill="#000"/><rect x="7" y="7" width="7" height="7" fill="#fff"/><rect x="14" y="7" width="7" height="7" fill="#000"/><rect x="21" y="7" width="7" height="7" fill="#fff"/></svg>
+      </div>
+    </div>
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>POSIÇÃO</th>
+          <th>NOME</th>
+          <th>TEMPO (MS)</th>
+          <th>DATA</th>
+        </tr>
+      </thead>
+      <tbody id="ranking-body">
+        <tr><td><span class="pos-badge gold">1º</span></td><td>—</td><td class="dash-value">—</td><td class="dash-value">—</td></tr>
+        <tr><td><span class="pos-badge silver">2º</span></td><td>—</td><td class="dash-value">—</td><td class="dash-value">—</td></tr>
+        <tr><td><span class="pos-badge bronze">3º</span></td><td>—</td><td class="dash-value">—</td><td class="dash-value">—</td></tr>
+        <tr><td><span class="pos-badge">4º</span></td><td>—</td><td class="dash-value">—</td><td class="dash-value">—</td></tr>
+        <tr><td><span class="pos-badge">5º</span></td><td>—</td><td class="dash-value">—</td><td class="dash-value">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script src="script.js"></script>
+</body>
+</html>
